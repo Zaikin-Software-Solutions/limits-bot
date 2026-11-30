@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     )
     limits_token: str = Field(alias="LIMITS_TOKEN")
     accounts_filter_raw: str = Field(default="", alias="ACCOUNTS_FILTER")
+    # Прокси может не отдавать email в credentials[] — этот ключ используется вместо него
+    # (первый аккаунт). Держим прежний email, чтобы снапшот в state.json не терялся.
+    claude_account_email: str = Field(default="", alias="CLAUDE_ACCOUNT_EMAIL")
 
     # Источник лимитов Codex (ChatGPT-подписка через CLIProxyAPI).
     # Пусто = codex не мониторим. На ns1: http://127.0.0.1:8317/v1/codex/limits

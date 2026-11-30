@@ -141,7 +141,12 @@ async def _gather() -> list[Credential]:
     """Аккаунты из всех источников (claude + опц. codex), с провайдером."""
     out: list[Credential] = []
     try:
-        r = await fetch_limits(settings.limits_api_url, settings.limits_token, provider="claude")
+        r = await fetch_limits(
+            settings.limits_api_url,
+            settings.limits_token,
+            provider="claude",
+            default_email=settings.claude_account_email,
+        )
         out.extend(r.credentials)
     except (httpx.HTTPError, ValueError) as e:
         log.warning("gather claude failed: %s", e)
