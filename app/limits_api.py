@@ -54,7 +54,8 @@ class Quota(BaseModel):
 class Credential(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    email: str
+    # rotate-proxy с 2026-11 может не отдавать email → подставляем default_email в fetch_limits.
+    email: str = ""
     display_name: str | None = None
     plan: str | None = None
     rate_limit_tier: str | None = None
@@ -98,7 +99,8 @@ async def _fetch(url: str, token: str, timeout: float) -> dict:
 
 
 async def fetch_limits(
-    url: str, token: str, *, provider: str = "claude", timeout: float = 10.0
+    url: str, token: str, *, provider: str = "claude", timeout: float = 10.0,
+    default_email: str = "",
 ) -> LimitsResponse:
     """Забрать лимиты (claude или codex — форма ответа одинаковая: {credentials:[...]}).
 
@@ -106,8 +108,11 @@ async def fetch_limits(
     """
     data = await _fetch(url, token, timeout)
     resp = LimitsResponse.model_validate(data)
-    for c in resp.credentials:
+    for i, c in enumerate(resp.credentials):
         c.provider = provider
+        if not c.email:
+            # Прокси убрал email из ответа: стабильный ключ для снапшота/фильтра.
+            c.email = default_email if (default_email and i == 0) else f"{provider}-account-{i + 1}"
     return resp
 
 

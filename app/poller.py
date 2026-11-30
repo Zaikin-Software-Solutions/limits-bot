@@ -20,7 +20,12 @@ async def _gather_creds() -> list[Credential]:
     creds: list[Credential] = []
 
     try:
-        resp = await fetch_limits(settings.limits_api_url, settings.limits_token, provider="claude")
+        resp = await fetch_limits(
+            settings.limits_api_url,
+            settings.limits_token,
+            provider="claude",
+            default_email=settings.claude_account_email,
+        )
         creds.extend(resp.credentials)
     except (httpx.HTTPError, ValueError) as e:
         log.warning("poll: claude fetch failed: %s", e)

@@ -72,6 +72,7 @@ edge-triggered: одно окно = одно уведомление, без сп
 | `LIMITS_API_URL` | эндпоинт лимитов | rotate-proxy |
 | `LIMITS_TOKEN` | Bearer для API | — |
 | `ACCOUNTS_FILTER` | мониторить только эти email (опц.) | все |
+| `CLAUDE_ACCOUNT_EMAIL` | email-ключ аккаунта, если прокси не отдаёт `email` в `credentials[]` | `claude-account-1` |
 | `POLL_INTERVAL_MIN` | интервал опроса, мин | 30 |
 | `WEEKLY_WARN_HOURS` | за сколько ч предупреждать | 2 |
 | `THRESHOLDS` | пороги утилизации, % | 80,95 |
